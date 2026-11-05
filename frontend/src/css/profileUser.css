@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "JetBrains Mono", monospace;
+}
+@media (max-width: 800px) {
+    .nav a {
+        display: none !important;
+    }
+    .title h1 {
+        font-size: 1.5rem !important;
+        transition: .3s;
+    }
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    padding: 0 50px;
+    background-color: hsl(200, 70%, 75%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    font-size: 1.5em;
+    gap: 30px;
+    white-space: nowrap;
+    margin-right: 20px;
+}
+
+.menu {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+}
+
+.menu span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #FFFFFF;
+}
+
+.logo {
+    height: 100px;
+    user-select: none;
+}
+
+.title h1 {
+    transition: .3s;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 30px;
+}
+
+.nav a {
+    position: relative;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.nav a:not(.active-page):after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    left: 0;
+    bottom: -10px;
+    background-color: hsl(200, 70%, 35%);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s;
+}
+
+.nav a:not(.active-page):hover:after {
+    transform-origin: left;
+    transform: scaleX(1);
+}
+
+.nav .active-page {
+    background-color: #FFFFFF;
+    color: hsl(200, 70%, 35%);
+    padding: 40px 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.nav .login {
+    width: 120px;
+    height: 40px;
+    margin-left: 30px;
+    background-color: hsl(200, 70%, 35%);
+    border: 3px solid hsl(200, 70%, 35%);
+    color: #FFFFFF;
+    font-weight: 700;
+    outline: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.nav .login:hover {
+    background: #ADD8E6;
+    color: hsl(200, 70%, 35%);
+    transition: .5s;
+}
