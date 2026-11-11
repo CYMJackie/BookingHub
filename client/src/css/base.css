@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+:root {
+    --base-color: hsl(200, 70%, 75%);
+    --support-color: hsl(200, 70%, 35%);
+    --active-color: #CF9FFF;
+    --boarder-color: #ACADAC;
+    --hover-color: #ADD8E6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "JetBrains Mono", monospace;
+}
+
+.rotate svg:last-child { rotate: -180deg; }

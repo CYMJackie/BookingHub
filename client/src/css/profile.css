@@ -1,0 +1,112 @@
+.container {
+    display: flex;
+}
+
+.main {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+/*-------------------------------------------------------User------------------------------------------------------*/
+#profile {
+    width: 90%;
+    height: 20vh;
+    margin-top: 1%;
+    margin-left: 5%;
+    display: flex;
+    flex-wrap: wrap;
+    border: 2px solid var(--boarder-color);
+    border-radius: 30px;
+}
+
+#profile h2 {
+    width: 100%;
+    font-size: 1em;
+    margin: 20px 20px;
+    font-weight: 400;
+}
+
+.dashboard {
+    width: 90%;
+    height: 50vh;
+    margin: 3% 5% 3%;
+    display: flex;
+    flex-wrap: wrap;
+    border: 2px solid var(--boarder-color);
+    border-radius: 30px;
+}
+
+.dashboard h2 {
+    width: 100%;
+    font-size: 1em;
+    margin: 20px 20px;
+    font-weight: 400;
+}
+
+/*-------------------------------------------------------Admin------------------------------------------------------*/
+.admin {
+    width: 100%;
+    margin-top: 2%;
+    border-top: 2px solid var(--boarder-color);
+    ul { list-style: none; }
+}
+
+.line {
+    margin-top: 20px;
+    width: 100%;
+    border-top: 2px solid var(--boarder-color);
+}
+
+.organization {
+    width: 90%;
+    height: 30vh;
+    margin-top: 1%;
+    margin-left: 5%;
+    display: flex;
+    flex-wrap: wrap;
+    border: 2px solid var(--boarder-color);
+    border-radius: 10px;
+}
+
+.organization h2 {
+    width: 100%;
+    font-size: 1em;
+    margin: 20px 20px;
+    font-weight: 400;
+}
+
+.announcement {
+    width: 90%;
+    height: 30vh;
+    margin-top: 1%;
+    margin-left: 5%;
+    display: flex;
+    flex-wrap: wrap;
+    border: 2px solid var(--boarder-color);
+    border-radius: 10px;
+}
+
+.announcement h2 {
+    width: 100%;
+    font-size: 1em;
+    margin: 20px 20px;
+    font-weight: 400;
+}
+
+.add {
+    width: 90%;
+    height: 10vh;
+    margin-top: 1%;
+    margin-left: 5%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--boarder-color);
+    border-radius: 10px;
+}
+
+.add svg {
+    scale: 1.5;
+    border-radius: 50%;
+}
