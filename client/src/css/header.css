@@ -1,27 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "JetBrains Mono", monospace;
-}
-@media (max-width: 800px) {
-    .nav a {
-        display: none !important;
-    }
-    .title h1 {
-        font-size: 1.5rem !important;
-        transition: .3s;
-    }
-}
-
+/*-------------------------------------------------------Header-------------------------------------------------------*/
 .header {
     position: sticky;
     top: 0;
     width: 100%;
-    padding: 0 50px;
-    background-color: hsl(200, 70%, 75%);
+    padding: 0 30px;
+    background-color: var(--base-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -31,7 +14,7 @@
 .title {
     display: flex;
     align-items: center;
-    font-size: 1.5em;
+    font-size: 1em;
     gap: 30px;
     white-space: nowrap;
     margin-right: 20px;
@@ -39,20 +22,19 @@
 
 .menu {
     background: none;
+    padding: 1em;
     border: none;
+    border-radius: .5em;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 30px;
-    height: 20px;
+    scale: 1.5;
+    svg { transition: rotate .2s ease; }
 }
-
-.menu span {
-    display: block;
-    width: 100%;
-    height: 3px;
-    background-color: #FFFFFF;
+.menu:hover {
+    transition: .5s;
+    background-color: var(--hover-color);
 }
 
 .logo {
@@ -60,18 +42,16 @@
     user-select: none;
 }
 
-.title h1 {
-    transition: .3s;
-}
+.title h1 { transition: .3s; }
 
-.nav {
+.navbar {
     display: flex;
     align-items: center;
     height: 100%;
     gap: 30px;
 }
 
-.nav a {
+.navbar a {
     position: relative;
     font-size: 1.1em;
     font-weight: 500;
@@ -79,47 +59,58 @@
     text-decoration: none;
 }
 
-.nav a:not(.active-page):after {
+.navbar a:not(.active):after {
     content: "";
     position: absolute;
     width: 100%;
     height: 3px;
     left: 0;
     bottom: -10px;
-    background-color: hsl(200, 70%, 35%);
+    background-color: var(--support-color);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform .3s;
 }
-
-.nav a:not(.active-page):hover:after {
+.navbar a:not(.active):hover:after {
     transform-origin: left;
     transform: scaleX(1);
 }
 
-.nav .active-page {
+.navbar .active {
     background-color: #FFFFFF;
-    color: hsl(200, 70%, 35%);
-    padding: 40px 30px;
+    color: var(--support-color);
+    padding: 40px;
+    width: 100px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    animation: colorIn .5s forwards;
 }
-.nav .login {
+@keyframes colorIn {
+    from {
+        background-color: var(--base-color);
+        color: #777777;
+    }
+    to {
+        background-color: #FFFFFF;
+        color: var(--support-color);
+    }
+}
+
+.navbar .login-btn {
     width: 120px;
     height: 40px;
     margin-left: 30px;
-    background-color: hsl(200, 70%, 35%);
-    border: 3px solid hsl(200, 70%, 35%);
+    background-color: var(--support-color);
+    border: 3px solid var(--support-color);
     color: #FFFFFF;
     font-weight: 700;
     outline: none;
     border-radius: 20px;
     cursor: pointer;
 }
-
-.nav .login:hover {
-    background: #ADD8E6;
-    color: hsl(200, 70%, 35%);
+.navbar .login-btn:hover {
+    background: var(--hover-color);
+    color: var(--support-color);
     transition: .5s;
 }

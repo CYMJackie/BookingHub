@@ -1,0 +1,169 @@
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 99;
+}
+
+.popup-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    height: 480px;
+    background: var(--base-color);
+    border: 2px solid #1F1F1F;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translate(-50%, -50%) scale(0);
+    transition: .3s ease;
+    overflow: hidden;
+    z-index: 100;
+}
+.popup.active-popup {
+    transform: translate(-50%, -50%) scale(1);
+    transition: .3s ease;
+}
+.popup.active { height: 700px; }
+
+.popup .popup-form {
+    position: absolute;
+    top: 80px;
+    width: 100%;
+    padding: 40px;
+}
+
+.popup .popup-form.login {
+    transition: transform 0.2s ease;
+    transform: translateX(0);
+}
+.popup.active .popup-form.login {
+    transition: none;
+    transform: translateX(-100%);
+}
+
+.popup .popup-form.register {
+    position: absolute;
+    transition: none;
+    transform: translateX(100%);
+}
+.popup.active .popup-form.register {
+    transition: transform 0.2s ease;
+    transform: translateX(0);
+}
+
+.popup header {
+    position: absolute;
+    top: 5%;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    white-space: nowrap;
+    height: 50px;
+    font-size: .8em;
+    user-select: none;
+}
+
+.popup header svg {
+    cursor: pointer;
+    transition: rotate .3s ease;
+}
+.popup header svg:hover { rotate: 180deg; }
+
+.popup h2 {
+    font-size: 2em;
+    text-align: center;
+}
+
+.popup .input-box {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    margin: 2em 0;
+    border-bottom: 2px solid #1F1F1F;
+}
+
+.popup .input-box label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1.2em;
+    font-weight: 500;
+    color: hsl(120, 1%, 30%);
+    pointer-events: none;
+    transition: .3s ease;
+}
+.popup .input-box input:focus~label, .popup .input-box input:valid~label { top: -5px; }
+.popup .input-box select:focus~label label, .popup .input-box select:valid~label { display: none; }
+.popup .input-box input, .popup .input-box select {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    font-weight: 600;
+    padding: 0 50px 0 5px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.popup .input-box svg {
+    position: absolute;
+    right: 8px;
+    line-height: 60px;
+}
+
+.popup-form .login {
+    width: 100%;
+    height: 50px;
+    background-color: var(--support-color);
+    border: 3px solid var(--support-color);
+    color: #FFFFFF;
+    font-weight: 700;
+    outline: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.popup-form .login:hover {
+    background: var(--hover-color);
+    color: var(--support-color);
+    transition: .5s;
+}
+
+.register-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 20px 0 10px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.register-link:hover { text-decoration: underline; }
+
+.login-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 20px 0 10px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.login-link:hover { text-decoration: underline; }
