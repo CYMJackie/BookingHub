@@ -1,13 +1,4 @@
 /*-------------------------------------------------------Content------------------------------------------------------*/
-.container {
-    display: flex;
-}
-
-.main {
-    flex-grow: 1;
-    padding: 20px;
-}
-
 .search-form {
     width: 90%;
     height: 20vh;
@@ -17,7 +8,7 @@
     grid-template-columns: 2fr 1fr;
     align-items: center;
     background: var(--base-color);
-    border: 2px solid var(--boarder-color);
+    border: 2px solid var(--border-color);
     border-radius: 30px;
 }
 
@@ -100,9 +91,10 @@
 #location {
     width: 70%;
     left: 10%;
+    padding-right: 50px;
 }
 .search-form .input-box:nth-child(1) svg:last-child {
-    transform: translate(50%, 200%);
+    transform: translate(-150%, 200%);
 }
 
 #date label[for="date-2"] {
@@ -142,7 +134,7 @@
     width: 100%;
     margin: 10px 0;
     padding: 5px 0;
-    border-top: 2px solid var(--boarder-color);
+    border-top: 2px solid var(--border-color);
     display: flex;
     justify-content: space-between;
 }
@@ -171,7 +163,7 @@
     height: 60vh;
     top: 5%;
     margin-top: 10px;
-    border-bottom: 2px solid var(--boarder-color);
+    border-bottom: 2px solid var(--border-color);
 }
 
 .book {

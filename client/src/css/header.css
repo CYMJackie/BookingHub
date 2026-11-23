@@ -1,16 +1,18 @@
-/*-------------------------------------------------------Header-------------------------------------------------------*/
+/* whole header */
 .header {
     position: sticky;
     top: 0;
     width: 100%;
     padding: 0 30px;
     background-color: var(--base-color);
+    border-bottom: 2px solid var(--border-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
     z-index: 100;
 }
 
+/* menu button + logo + text title */
 .title {
     display: flex;
     align-items: center;
@@ -20,6 +22,7 @@
     margin-right: 20px;
 }
 
+/* menu button */
 .menu {
     background: none;
     padding: 1em;
@@ -32,18 +35,22 @@
     scale: 1.5;
     svg { transition: rotate .2s ease; }
 }
+/* hover: highlight + rotate 180 degree */
 .menu:hover {
     transition: .5s;
     background-color: var(--hover-color);
 }
 
+/* logo image */
 .logo {
     height: 100px;
     user-select: none;
 }
 
+/* text in title (for media) */
 .title h1 { transition: .3s; }
 
+/* heading navigation bar */
 .navbar {
     display: flex;
     align-items: center;
@@ -51,6 +58,7 @@
     gap: 30px;
 }
 
+/* link in navigation bar */
 .navbar a {
     position: relative;
     font-size: 1.1em;
@@ -59,6 +67,10 @@
     text-decoration: none;
 }
 
+/*
+    hint line under the link
+    non-hover: remove highlight -> the underline of link from right to left
+*/
 .navbar a:not(.active):after {
     content: "";
     position: absolute;
@@ -71,11 +83,13 @@
     transform-origin: right;
     transition: transform .3s;
 }
+/* hover: highlight -> underline the link from left to right */
 .navbar a:not(.active):hover:after {
     transform-origin: left;
     transform: scaleX(1);
 }
 
+/* link with current page */
 .navbar .active {
     background-color: #FFFFFF;
     color: var(--support-color);
@@ -86,6 +100,7 @@
     justify-content: center;
     animation: colorIn .5s forwards;
 }
+/* animation: colour transition when opening the page */
 @keyframes colorIn {
     from {
         background-color: var(--base-color);
@@ -97,6 +112,7 @@
     }
 }
 
+/* login button */
 .navbar .login-btn {
     width: 120px;
     height: 40px;
@@ -109,6 +125,7 @@
     border-radius: 20px;
     cursor: pointer;
 }
+/* hover: highlight the button */
 .navbar .login-btn:hover {
     background: var(--hover-color);
     color: var(--support-color);

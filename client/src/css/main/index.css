@@ -1,13 +1,4 @@
 /*-------------------------------------------------------Content------------------------------------------------------*/
-.container {
-    display: flex;
-}
-
-.main {
-    flex-grow: 1;
-    padding: 20px;
-}
-
 .welcome {
     margin-left: 5%;
     font-weight: 300;
@@ -20,7 +11,7 @@
     margin-left: 5%;
     display: flex;
     flex-wrap: wrap;
-    border: 2px solid var(--boarder-color);
+    border: 2px solid var(--border-color);
     border-radius: 30px;
 }
 
@@ -51,7 +42,7 @@
     width: 44%;
     display: flex;
     flex-wrap: wrap;
-    border: 2px solid var(--boarder-color);
+    border: 2px solid var(--border-color);
     border-radius: 30px;
 }
 
@@ -59,7 +50,7 @@
     width: 44%;
     display: flex;
     flex-wrap: wrap;
-    border: 2px solid var(--boarder-color);
+    border: 2px solid var(--border-color);
     border-radius: 30px;
 }
 

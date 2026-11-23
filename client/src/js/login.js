@@ -5,30 +5,30 @@ const registerLink = document.querySelector(".register-link");
 const login = document.querySelector(".login-btn");
 const close = document.querySelector(".popup .close");
 
-registerLink.addEventListener("click", (e) => {
-    popup.classList.add("active");
+registerLink.addEventListener("click", () => {
+    popup.classList.add("move");
 })
 
-loginLink.addEventListener("click", (e) => {
-    popup.classList.remove("active");
+loginLink.addEventListener("click", () => {
+    popup.classList.remove("move");
 })
 
-login.addEventListener("click", (e) => {
+login.addEventListener("click", () => {
     openPopup()
 })
 
 overlay.addEventListener('click', closePopup);
-close.addEventListener("click", (e) => {
+close.addEventListener("click", () => {
     closePopup()
 })
 
 function openPopup() {
     overlay.classList.add('active');
-    popup.classList.add('active-popup');
+    popup.classList.add('active');
 }
 
 function closePopup() {
     overlay.classList.remove('active');
-    popup.classList.remove('active-popup');
+    popup.classList.remove('active');
 }
 

@@ -20,7 +20,7 @@
         width: 100% !important;
         padding: 0;
         border-right: none;
-        border-top: 1px solid var(--boarder-color);
+        border-top: 1px solid var(--border-color);
 
         > ul {
             display: grid;
@@ -44,7 +44,7 @@
             left: 0;
             width: 100%;
             background-color: hsl(120, 1%, 99%);
-            border-top: 1px solid var(--boarder-color);
+            border-top: 1px solid var(--border-color);
             display: flex;
             justify-content: center;
             align-items: center;

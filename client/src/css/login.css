@@ -1,3 +1,4 @@
+/* background out of login pop-up */
 .popup-overlay {
     position: fixed;
     top: 0;
@@ -11,12 +12,13 @@
     transition: opacity 0.3s ease, visibility 0.3s ease;
     z-index: 99;
 }
-
+/* active: cover the main content to focus on login pop-up */
 .popup-overlay.active {
     opacity: 1;
     visibility: visible;
 }
 
+/* pop-up form + header */
 .popup {
     position: fixed;
     top: 50%;
@@ -35,38 +37,46 @@
     overflow: hidden;
     z-index: 100;
 }
-.popup.active-popup {
+/* transition: opening pop-up form */
+.popup.active {
     transform: translate(-50%, -50%) scale(1);
     transition: .3s ease;
 }
-.popup.active { height: 700px; }
 
-.popup .popup-form {
+/* pop-up form */
+.popup-form {
     position: absolute;
     top: 80px;
     width: 100%;
     padding: 40px;
 }
 
-.popup .popup-form.login {
+/* default login form */
+.popup-form.login {
     transition: transform 0.2s ease;
     transform: translateX(0);
 }
-.popup.active .popup-form.login {
+/* transition: move login form  to register form */
+.popup.move .popup-form.login {
     transition: none;
     transform: translateX(-100%);
 }
 
-.popup .popup-form.register {
+/* register pop-up */
+.popup.move { height: 700px; }
+/* default register form */
+.popup-form.register {
     position: absolute;
     transition: none;
     transform: translateX(100%);
 }
-.popup.active .popup-form.register {
+/* transition: move register form to login form */
+.popup.move .popup-form.register {
     transition: transform 0.2s ease;
     transform: translateX(0);
 }
 
+/* pop-up header */
 .popup header {
     position: absolute;
     top: 5%;
@@ -79,17 +89,21 @@
     user-select: none;
 }
 
+/* close button */
 .popup header svg {
     cursor: pointer;
     transition: rotate .3s ease;
 }
+/* hover: rotate 180 degree */
 .popup header svg:hover { rotate: 180deg; }
 
+/* title */
 .popup h2 {
     font-size: 2em;
     text-align: center;
 }
 
+/* input field */
 .popup .input-box {
     position: relative;
     width: 100%;
@@ -98,6 +112,7 @@
     border-bottom: 2px solid #1F1F1F;
 }
 
+/* hint of input field + selecting field */
 .popup .input-box label {
     position: absolute;
     top: 50%;
@@ -109,8 +124,11 @@
     pointer-events: none;
     transition: .3s ease;
 }
+/* focus: hint of input field move upwards */
 .popup .input-box input:focus~label, .popup .input-box input:valid~label { top: -5px; }
+/* focus + valid select: remove hint of selecting field */
 .popup .input-box select:focus~label label, .popup .input-box select:valid~label { display: none; }
+/* input field + selecting field */
 .popup .input-box input, .popup .input-box select {
     width: 100%;
     height: 100%;
@@ -125,12 +143,14 @@
     -moz-appearance: none;
 }
 
+/* icon hint of input field + selecting field */
 .popup .input-box svg {
     position: absolute;
     right: 8px;
     line-height: 60px;
 }
 
+/* login button */
 .popup-form .login {
     width: 100%;
     height: 50px;
@@ -142,12 +162,14 @@
     border-radius: 20px;
     cursor: pointer;
 }
+/* hover: highlight the button */
 .popup-form .login:hover {
     background: var(--hover-color);
     color: var(--support-color);
     transition: .5s;
 }
 
+/* link to register form */
 .register-link {
     display: block;
     width: 100%;
@@ -156,8 +178,10 @@
     font-weight: 500;
     text-decoration: none;
 }
+/* hover: underline the link */
 .register-link:hover { text-decoration: underline; }
 
+/* link to login form */
 .login-link {
     display: block;
     width: 100%;
@@ -166,4 +190,5 @@
     font-weight: 500;
     text-decoration: none;
 }
+/* hover: underline the link */
 .login-link:hover { text-decoration: underline; }
