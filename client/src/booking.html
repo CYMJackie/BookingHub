@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="css/media.css">
 
     <!--------------------Main style-------------------->
-    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/main/booking.css">
 
     <!--------------------Main script-------------------->
     <script src="js/booking.js"></script>
@@ -43,6 +43,9 @@
             <button class="login-btn">Login</button>
         </nav>
     </header>
+
+    <!--------------------Pop-up overlay-------------------->
+    <div class="popup-overlay"></div>
 
     <!--------------------Login Pop-up-------------------->
     <div class="popup">
@@ -115,7 +118,7 @@
     <!--------------------Components between header and footer-------------------->
     <div class="container">
         <!--------------------SideBar-------------------->
-        <nav class="sidebar">
+        <nav class="sidebar close">
             <ul>
                 <!--------------------Home-------------------->
                 <li class="home">
@@ -241,7 +244,7 @@
 
                 <!--------------------Hint (Number of records and status)-------------------->
                 <div class="hint">
-                    <p><span>0</span> records found.</p>
+                    <p><span class="record-count">0</span> records found.</p>
 
                     <div class="hint-booking">
                         <span>

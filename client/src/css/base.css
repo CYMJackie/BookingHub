@@ -1,12 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+/* colour variables */
 :root {
     --base-color: hsl(200, 70%, 75%);
     --support-color: hsl(200, 70%, 35%);
     --active-color: #CF9FFF;
-    --boarder-color: #ACADAC;
+    --border-color: #ACADAC;
     --hover-color: #ADD8E6;
+    --hover-color2: hsl(120, 1%, 95%);
 }
 
+/* initialize appearance and font setting */
 * {
     margin: 0;
     padding: 0;
@@ -14,4 +17,16 @@
     font-family: "JetBrains Mono", monospace;
 }
 
+/* initialize setting of sidebar and main content */
+.container {
+    display: flex;
+    overflow-x: clip;
+}
+/* initialize setting of main content */
+.main {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+/* transition class for menu button and login pop-up closing button */
 .rotate svg:last-child { rotate: -180deg; }

@@ -1,4 +1,4 @@
-/*-------------------------------------------------------SideBar------------------------------------------------------*/
+/* whole sidebar */
 .sidebar {
     position: sticky;
     top: 100px;
@@ -7,32 +7,36 @@
     flex-shrink: 0;
     padding: 5px 1em;
     background-color: hsl(120, 1%, 99%);
-    border-right: 1px solid var(--boarder-color);
+    border-right: 1px solid var(--border-color);
     z-index: 99;
     transition: .3s ease-in-out;
     overflow: hidden;
     text-wrap: nowrap;
 }
+/* status: closing sidebar */
 .sidebar.close {
     padding: 5px;
     width: 60px;
 }
 
+/* all sidebar column */
 .sidebar ul { list-style: none; }
 
+/* sidebar main column (home, booking, profile) */
 .sidebar ul li {
     display: flex;
     flex-direction: column;
 }
 
+/* all sidebar column icon */
 .sidebar svg { flex-shrink: 0; }
-
+/* all sidebar column text */
 .sidebar a span, .sidebar .dropdown-btn span { flex-grow: 1; }
-.sidebar a:hover, .sidebar .dropdown-btn:hover {
-    transition: .5s ease;
-    background-color: hsl(120, 1%, 95%);
-}
 
+/* hover: highlight selected column */
+.sidebar a:hover, .sidebar .dropdown-btn:hover { background-color: var(--hover-color2); }
+
+/* all sidebar column */
 .sidebar a, .sidebar .dropdown-btn {
     display: grid;
     grid-template-columns: 24px 1fr 24px;
@@ -44,6 +48,7 @@
     color: #1F1F1F;
 }
 
+/* sidebar column with dropdown */
 .sidebar .dropdown-btn {
     width: 100%;
     text-align: left;
@@ -54,11 +59,13 @@
     display: flex;
 }
 
+/* current main column */
 .sidebar li.active .dropdown-btn, .sidebar li.active a {
     color: var(--active-color);
     svg:first-child {fill: var(--active-color);}
 }
 
+/* dropdown sub menu */
 .sidebar .sub-menu {
     padding-left: 2em;
     display: grid;
@@ -66,7 +73,7 @@
     transition: .3s ease-in-out;
     > .wrapper { overflow: hidden; }
 }
-
+/* transition: dropdown submenu */
 .sidebar .sub-menu.show { grid-template-rows: 1fr; }
-
+/* transition: rotate 180 degree */
 .sidebar .dropdown-btn svg { transition: .3s ease; }
