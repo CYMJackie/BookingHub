@@ -1,9 +1,10 @@
 /*-------------------------------------------------------Content------------------------------------------------------*/
 .search-form {
     width: 90%;
-    height: 20vh;
+    height: auto;
     margin-top: 1%;
     margin-left: 5%;
+    padding: 2%;
     display: grid;
     grid-template-columns: 2fr 1fr;
     align-items: center;
@@ -58,30 +59,35 @@
     top: 120%;
     left: 1%;
     width: 80%;
-    background: var(--hover-color);
-    border: 2px solid var(--support-color);
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
     border-radius: 5px;
+    box-shadow: 0 10px 25px hsla(215, 30%, 20%, 0.5);
     list-style: none;
     padding: 0;
     margin: 4px 0 0 0;
     display: none;
-    max-height: 100px;
+    max-height: 20vh;
     overflow-y: auto;
     z-index: 10;
 }
-.dropdown-list:empty {
-    border: none;
-    background: none;
-    padding: 0;
-}
+.dropdown-list.open { display: block; }
 
 .dropdown-list li {
     padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 1rem;
     cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
 }
-.dropdown-list li:hover {
+.dropdown-list li:not(.empty):hover {
     background: var(--support-color);
     color: #FFFFFF;
+}
+
+.dropdown-list li.empty {
+    cursor: default;
+    background-color: transparent;
 }
 
 #location[list]::-webkit-calendar-picker-indicator {
@@ -97,12 +103,12 @@
     transform: translate(-150%, 200%);
 }
 
-#date label[for="date-2"] {
+#date label[for="end-date"] {
     position: static;
     transform: none;
 }
 
-.search-form .input-box:nth-child(3) { grid-column-start: 1; }
+.search-form .input-box:nth-child(4) { grid-column-start: 1; }
 
 .search-form .search {
     position: relative;
@@ -155,15 +161,71 @@
     border-radius: 50%;
 }
 .dot-1 { background-color: greenyellow; }
-.dot-2 { background-color: red; }
-.dot-3 { background-color: grey; }
+.dot-2 { background-color: orange; }
+.dot-3 { background-color: red; }
 
 .search-table {
     width: 100%;
-    height: 60vh;
+    max-width: 100%;
+    min-width: 0;
+    max-height: 60vh;
     top: 5%;
     margin-top: 10px;
     border-bottom: 2px solid var(--border-color);
+    overflow-x: auto;
+}
+
+.booking-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.booking-table th,
+.booking-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.booking-table th.end,
+.booking-table td.end {
+    border-right: 2px solid var(--border-color);
+}
+
+.booking-grid thead th {
+    border-right: 1px solid var(--border-color);
+}
+
+.slot {
+    background-color: #FFFFFF;
+    padding: 6px 10px;
+    border: 1px solid greenyellow;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.slot:hover:not(.booked), .slot.active, .slot.updated.active {
+    background-color: green;
+    border-color: green;
+    color: #FFFFFF;
+}
+
+.slot.booked {
+    background-color: red;
+    border: 1px solid red;
+    color: #FFFFFF;
+    cursor: default;
+}
+
+.slot.updated {
+    background-color: Orange;
+    border: 1px solid Orange;
+    color: #FFFFFF;
 }
 
 .book {
@@ -172,13 +234,13 @@
     height: 40px;
     bottom: 5%;
     right: 5%;
+    padding: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     background-color: var(--support-color);
     border: 3px solid var(--support-color);
     color: #FFFFFF;
-    font-size: 1.2em;
     font-weight: 700;
     outline: none;
     border-radius: 20px;

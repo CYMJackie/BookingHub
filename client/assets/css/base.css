@@ -6,7 +6,7 @@
     --active-color: #CF9FFF;
     --border-color: #ACADAC;
     --hover-color: #ADD8E6;
-    --hover-color2: hsl(120, 1%, 95%);
+    --hover-color2: hsl(120, 1%, 90%);
 }
 
 /* initialize appearance and font setting */
@@ -20,11 +20,11 @@
 /* initialize setting of sidebar and main content */
 .container {
     display: flex;
-    overflow-x: clip;
 }
 /* initialize setting of main content */
 .main {
     flex-grow: 1;
+    min-width: 0;
     padding: 20px;
 }
 
