@@ -159,6 +159,15 @@ function setEdit(editing, user) {
     }
 }
 
+function adminHint() {
+    const admin= document.querySelector(".admin");
+    admin.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        alert("Organization management is not available yet (coming soon).");
+    });
+}
+
 // ══════════════════════════════ Business Logic ══════════════════════════════
 // load booking record + booking history
 async function loadBookings(user) {
@@ -313,12 +322,21 @@ async function setBooking(e) {
 // ══════════════════════════════ Listener ══════════════════════════════
 // setup profile page
 setupLoginButton(login, openPopup);
+adminHint();
 access(openPopup, async (user) => {
     console.log("Current User: ", user);
     currentUser = user;
     loadUser(user);
     setEdit(false, user);
     await loadBookings(user);
+
+    const admin = document.querySelectorAll(".admin");
+    if (user.role === 0) {
+        admin.forEach(item => {
+            item.classList.toggle("hide", true);
+            item.style.display = "none";
+        });
+    }
 });
 
 edit.addEventListener("click", async () => {
