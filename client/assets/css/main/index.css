@@ -9,7 +9,6 @@
     height: 30vh;
     margin-top: 1%;
     margin-left: 5%;
-    display: flex;
     flex-wrap: wrap;
     border: 2px solid var(--border-color);
     border-radius: 30px;
@@ -17,10 +16,12 @@
 
 .dashboard h2 {
     width: 100%;
-    font-size: 1em;
+    font-size: 2em;
     margin: 20px 20px;
     font-weight: 400;
 }
+
+.dashboard p { padding-left: 20px; }
 
 #dashboard-2 {
     width: 100%;
@@ -33,14 +34,15 @@
 
 #dashboard-2 h2 {
     width: 100%;
-    font-size: 1em;
+    font-size: 2em;
     margin: 20px 20px;
     font-weight: 400;
 }
 
+#dashboard-2 p { padding-left: 20px; }
+
 .todo {
     width: 44%;
-    display: flex;
     flex-wrap: wrap;
     border: 2px solid var(--border-color);
     border-radius: 30px;
@@ -48,7 +50,6 @@
 
 .calendar {
     width: 44%;
-    display: flex;
     flex-wrap: wrap;
     border: 2px solid var(--border-color);
     border-radius: 30px;
