@@ -35,7 +35,7 @@ app.post("/api/register", async (req, res) => {
         // new user created to database
         const user = await insertUser({name, username, password, role});
         // sending response with data and message
-        return res.status(200).json({
+        return res.status(201).json({
             ok: true,
             message: "Register successfully!",
             user: {
@@ -112,7 +112,7 @@ app.post("/api/booking", async (req, res) => {
             records.push(booking);
         }
 
-        return res.status(200).json({ok: true, records});
+        return res.status(201).json({ok: true, records});
     } catch (err) {
         console.error("Create booking Error: ", err);
         return res.status(500).json({ok: false, message: "Server Error to create booking!"});

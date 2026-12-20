@@ -11,7 +11,7 @@ INSERT OR IGNORE INTO "users" ("uid", "username", "name", "password", "role", "i
 -- 2. Venues
 INSERT OR IGNORE INTO "location" ("lid", "uid", "name", "weekly_start", "weekly_end", "time_start", "time_end", "period") VALUES
     (1, 1, 'The Hong Kong Polytechnic University', 1, 5, '09:00', '21:00', '60'),
-    (2, 2, 'Kowloon Sport Centre', 1, 6, '07:00', '22:00', '120'),
+    (2, 4, 'Kowloon Sport Centre', 1, 6, '07:00', '22:00', '120'),
     (3, 1, 'Poly Rich Hotel', 1, 0, '00:00', '23:59', null);
 
 -- 3. Category
