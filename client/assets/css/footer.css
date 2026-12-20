@@ -5,7 +5,8 @@
     padding: 0 30px;
     background-color: var(--base-color);
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    white-space: nowrap;
     z-index: 100;
 }
+
+.copyright { min-width: 0;}

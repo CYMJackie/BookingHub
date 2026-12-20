@@ -7,7 +7,7 @@ const sqlite3 = require("sqlite3").verbose();
 const { logSuccess, logDBError, logFileNotFound } = require("./logger/log-db");
 
 // define database file paths
-const dbROOT = path.join(__dirname, "database");
+const dbROOT = path.join(__dirname, "..", "database");
 const dbPath = path.join(dbROOT, "bookinghub.db");
 const schemaPath = path.join(dbROOT, "schema.sql");
 const seedPath = path.join(dbROOT, "seed.sql");
@@ -165,14 +165,16 @@ function getAllRecords() {
 
 // delete existing booking with bid
 function deleteRecords({bid, uid}) {
+    const formatted = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     return new Promise((resolve, reject) => {
         const sql = bid
             ? `DELETE FROM booking WHERE bid = ?`
-            : `DELETE FROM booking WHERE uid = ?`;
-        const param = uid ? [Number(uid)] : [Number(bid)];
+            : `DELETE FROM booking WHERE uid = ? and date < ?`;
+        const param = uid ? [Number(uid), formatted] : [Number(bid)];
         db.run(sql, param, function (err) {
             if (err) return reject(err);
             resolve(this.changes);
+            console.log(this.changes);
         });
     });
 }

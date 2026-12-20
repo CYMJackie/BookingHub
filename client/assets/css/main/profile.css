@@ -40,6 +40,21 @@
     align-items: flex-start;
 }
 
+#img-edit-btn {
+    scale: 2;
+    padding: 5px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    z-index: 10;
+}
+#img-edit-btn:hover {
+    background: var(--hover-color2);
+    fill: var(--support-color);
+}
+
+#img-edit-btn { transform: translate(-100%, 100%); }
+
 .edit-box-text {
     width: 100%;
     display: flex;
@@ -60,21 +75,6 @@
 }
 
 .edit-box-text span { cursor: default; }
-
-#img-edit-btn {
-    scale: 2;
-    padding: 5px;
-    border-radius: 50%;
-    background-color: #FFFFFF;
-    cursor: pointer;
-    z-index: 10;
-}
-#img-edit-btn:hover {
-    background: var(--hover-color2);
-    fill: var(--support-color);
-}
-
-#img-edit-btn { transform: translate(-100%, 100%); }
 
 #profile-edit {
     position: absolute;
@@ -424,4 +424,70 @@
 .add svg {
     scale: 1.5;
     border-radius: 50%;
+}
+
+@media (max-width: 900px) {
+    #profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .edit-box:first-of-type { scale: 0.75; }
+    .edit-box:last-of-type { width: 100%; }
+
+    .edit-box-text {
+        padding-left: 0;
+        scale: 0.75;
+    }
+
+    #profile-edit {
+        right: 2%;
+        bottom: 2%;
+        scale: 0.75;
+    }
+}
+
+@media (max-width: 600px) {
+    .subhead h2 { font-size: 0.8rem; }
+
+    .record {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .booking-date {
+        width: 100%;
+        flex-direction: row;
+        align-self: flex-start;
+        align-items: baseline;
+    }
+
+    .record h4 {
+        font-size: 0.8rem;
+        overflow-wrap: break-word;
+    }
+
+    .booking-actions { justify-content: flex-end; }
+
+    .organization-form { grid-template-columns: 1fr; }
+
+    .organization-field { grid-template-columns: 24px minmax(0, 1fr); }
+
+    .organization-field > input,
+    .organization-field > select,
+    .organization-field > .range-field {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .range-field { flex-wrap: wrap; }
+
+    .category-input, .room-input {
+        min-width: 0;
+        width: 100%;
+    }
 }
